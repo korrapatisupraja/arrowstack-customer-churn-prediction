@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<!-- saved from url=(0028)http://127.0.0.1:5000/upload -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>Customer Churn Prediction</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef2f7;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            max-width: 650px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px #cccccc;
+        }
+
+        h1 {
+            color: #234b78;
+        }
+
+        h2 {
+            color: #234b78;
+        }
+
+        input, select {
+            width: 90%;
+            padding: 10px;
+            margin: 10px;
+            border: 1px solid #cccccc;
+            border-radius: 5px;
+        }
+
+        button {
+            background-color: #234b78;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        button:hover {
+            background-color: #163456;
+        }
+
+        .section {
+            border-top: 2px solid #dddddd;
+            margin-top: 30px;
+            padding-top: 20px;
+        }
+
+        .result {
+            color: green;
+            font-weight: bold;
+        }
+
+        .error {
+            color: red;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #cccccc;
+            padding: 10px;
+        }
+
+        th {
+            background-color: #234b78;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Customer Churn Prediction</h1>
+
+    <!-- Individual Prediction -->
+    <h2>Individual Customer Prediction</h2>
+
+    <form action="http://127.0.0.1:5000/predict" method="POST">
+
+        <input type="number" name="tenure" placeholder="Tenure (months)" min="0" max="72" required="" fdprocessedid="2h4iyh">
+
+        <input type="number" name="MonthlyCharges" placeholder="Monthly Charges" step="0.01" min="0" required="" fdprocessedid="atgzj">
+
+        <input type="number" name="TotalCharges" placeholder="Total Charges" step="0.01" min="0" required="" fdprocessedid="4kkmu9">
+
+        <select name="Contract" required="" fdprocessedid="en3cn">
+            <option value="">Select Contract</option>
+            <option value="Month-to-month">Month-to-month</option>
+            <option value="One year">One year</option>
+            <option value="Two year">Two year</option>
+        </select>
+
+        <select name="InternetService" required="" fdprocessedid="i4hpyh">
+            <option value="">Select Internet Service</option>
+            <option value="DSL">DSL</option>
+            <option value="Fiber optic">Fiber optic</option>
+            <option value="No">No</option>
+        </select>
+
+        <button type="submit" fdprocessedid="qy67b">Predict Churn</button>
+
+    </form>
+
+    
+
+    <!-- CSV Upload -->
+    <div class="section">
+
+        <h2>Bulk Customer Prediction</h2>
+
+        <p>Upload your customer CSV file</p>
+
+        <form action="http://127.0.0.1:5000/upload" method="POST" enctype="multipart/form-data">
+
+            <input type="file" name="file" accept=".csv" required="">
+
+            <button type="submit" fdprocessedid="hv1eeg">Upload CSV &amp; Predict</button>
+
+        </form>
+
+    </div>
+
+    
+
+    <!-- Bulk Results -->
+    
+
+        <div class="section">
+
+            <h2>Bulk Prediction Results</h2>
+
+            <p>Total Customers: 5</p>
+            <p>Customers May Leave: 2</p>
+            <p>Customers May Stay: 3</p>
+
+            <table>
+                <tbody><tr>
+                    <th>Customer ID</th>
+                    <th>Churn Prediction</th>
+                    <th>Result</th>
+                </tr>
+
+                
+                <tr>
+                    <td>SAMPLE-001</td>
+                    <td>Yes</td>
+                    <td>Customer may leave</td>
+                </tr>
+                
+                <tr>
+                    <td>SAMPLE-002</td>
+                    <td>No</td>
+                    <td>Customer may stay</td>
+                </tr>
+                
+                <tr>
+                    <td>SAMPLE-003</td>
+                    <td>Yes</td>
+                    <td>Customer may leave</td>
+                </tr>
+                
+                <tr>
+                    <td>SAMPLE-004</td>
+                    <td>No</td>
+                    <td>Customer may stay</td>
+                </tr>
+                
+                <tr>
+                    <td>SAMPLE-005</td>
+                    <td>No</td>
+                    <td>Customer may stay</td>
+                </tr>
+                
+
+            </tbody></table>
+
+        </div>
+
+    
+
+</div>
+
+
+<span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none;"></span><span id="PING_IFRAME_FORM_DETECTION" style="display: none;"></span></body></html>
