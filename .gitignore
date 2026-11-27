@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+Project_1_Customer_Churn/data/
+.ipynb_checkpoints/
+.env
